@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense audit agent · Exhibit B</title>
+  <meta name="description" content="Checks each expense line against a written policy and explains every decision, clause by clause.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="desk">
+  <header class="masthead">
+    <div>
+      <div class="label">Exhibit B · Expense audit agent</div>
+      <h1>Every expense line, checked against the written policy.</h1>
+      <p>Each line is approved, cut to the limit, held for a reviewer or rejected, and every decision quotes the clause behind it. Runs on this machine. The company, people and data are invented.</p>
+    </div>
+    <p class="note" aria-hidden="true">a model may flag, only the policy may refuse</p>
+  </header>
+
+  <div class="layout">
+    <section class="sheet report" aria-labelledby="report-title">
+      <span class="tab" aria-hidden="true">EXHIBIT B</span>
+      <h2 id="report-title">Expense report</h2>
+      <p class="sub" id="report-sub">Loading the sample report…</p>
+
+      <div class="controls">
+        <button class="btn primary" id="run" type="button">Audit report</button>
+        <button class="btn" id="load-sample" type="button">Sample report</button>
+        <button class="btn" id="upload-btn" type="button">Upload CSV</button>
+        <input type="file" id="upload" accept=".csv,text/csv" class="vh" tabindex="-1">
+        <button class="btn" id="paste-btn" type="button">Paste JSON</button>
+        <a class="btn" href="/static/sample_report.csv" download>CSV template</a>
+        <label class="judge">Judge
+          <select id="judge" aria-describedby="judge-help">
+            <option value="heuristic">Offline rules</option>
+            <option value="llm">Local model</option>
+          </select>
+        </label>
+      </div>
+      <p class="vh" id="judge-help">Offline rules work everywhere. Local model asks an Ollama or other OpenAI-compatible server on this machine and falls back to the offline rules if none is running.</p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <table class="lines" id="lines">
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Expense</th>
+            <th scope="col">Type</th>
+            <th scope="col" class="num">Claimed</th>
+            <th scope="col">Decision</th>
+            <th scope="col" class="num">Payable</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <aside class="side">
+      <section class="sheet summary" aria-labelledby="sum-title">
+        <h2 id="sum-title">Summary</h2>
+        <p class="sub" id="sum-sub">Run an audit to see totals.</p>
+        <div class="bar" id="bar" role="img" aria-label="Share of the claimed amount by outcome"></div>
+        <p class="bar-note">Share of the claimed amount</p>
+        <dl id="totals"></dl>
+        <p class="margin-note" id="margin-note" aria-hidden="true"></p>
+      </section>
+
+      <section class="sheet" aria-labelledby="pol-title">
+        <h2 id="pol-title">The policy</h2>
+        <p class="sub" id="pol-sub">Kestrel Analytics GmbH (fictional)</p>
+        <div class="policy" id="policy" tabindex="0" aria-label="Policy text"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Run it yourself: <code>pip install -e . &amp;&amp; expense-audit serve</code></span>
+    <span><a href="/openapi.json">API schema (OpenAPI)</a></span>
+  </footer>
+</main>
+
+<dialog id="paste-dialog" aria-labelledby="paste-title">
+  <h2 id="paste-title" style="margin-top:0;font-weight:400">Paste expense lines as JSON</h2>
+  <p class="sub">A list of lines, or <code>{"lines": [...]}</code>. The sample report shows every field.</p>
+  <textarea id="paste-text" spellcheck="false" aria-label="JSON"></textarea>
+  <div class="actions">
+    <button class="btn" type="button" id="paste-cancel">Cancel</button>
+    <button class="btn primary" type="button" id="paste-ok">Audit these lines</button>
+  </div>
+</dialog>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

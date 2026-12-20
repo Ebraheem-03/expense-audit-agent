@@ -1,0 +1,64 @@
+# Machine-readable limits for policy.md. Every clause id here must exist as a
+# "### <id>" heading in policy.md (tests/test_policy.py checks both ways).
+company: Kestrel Analytics GmbH
+version: "1.0"
+currency: EUR
+
+clauses:
+  "2.1":
+    receipt_threshold_eur: 25.00
+  "2.2":
+    max_days_to_submit: 60
+  "2.3":
+    min_words: 4
+    vague_terms: [misc, miscellaneous, business, work, stuff, meeting, meetings,
+                  expense, expenses, various, n/a, na, other, travel, lunch,
+                  dinner, food, client, team, general, sundry, items]
+  "2.4":
+    max_fx_deviation: 0.02
+  "2.5":
+    preapproval_above_eur: 1000.00
+  "3.1":
+    meal_limits_eur: {breakfast: 15.00, lunch: 25.00, dinner: 50.00}
+  "3.2":
+    per_attendee_eur: 90.00
+  "3.3":
+    max_alcohol_share: 0.30
+  "4.1":
+    tier_a_cities: [munich, münchen, frankfurt, hamburg, london, paris, zurich,
+                    zürich, amsterdam, new york]
+    tier_a_nightly_eur: 180.00
+    tier_b_nightly_eur: 130.00
+  "4.2":
+    premium_economy_min_hours: 6
+  "4.3":
+    first_class_min_hours: 4
+  "4.4":
+    taxi_review_above_eur: 80.00
+  "5.1":
+    # Whole-word or whole-phrase matches on merchant and description.
+    prohibited_terms:
+      minibar: hotel minibar
+      mini bar: hotel minibar
+      parking fine: parking fine
+      parking ticket: parking fine
+      speeding: traffic fine
+      traffic fine: traffic fine
+      penalty notice: traffic fine
+      bußgeld: traffic fine
+      spa: spa charge
+      massage: spa charge
+      gym: gym charge
+      fitness: gym charge
+      pay-per-view: in-room movie
+      pay per view: in-room movie
+      in-room movie: in-room movie
+      souvenir: souvenir
+      souvenirs: souvenir
+      gift card: gift card
+      gift voucher: gift card
+      clothing: personal clothing
+      t-shirt: personal clothing
+  "6.1": {}
+  "6.2": {}
+  "6.3": {}
